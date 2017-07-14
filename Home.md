@@ -47,22 +47,26 @@ __`,` NEXT:__ Looks at the next value on the disc. It can only go one way (norma
 
 `#3#A#0,#A#C`
 
-Puts the entire disc at something like `3A0, [AC], 0, 0...`. The disc value is `AC`, marked with the brackets.
+Puts the entire disc at something like `3A0, [AC], 0, 0, 0, 0, 0, 0`.
 
 Worth noting is that after the 8th value, the disc will loop back around at 1, and _not_ throw an error.
 
+**********
+
 __`~` NOT__ (We'll get to `{` and `}`, don't worry!): Flip every bit in the disc value. So, binary 1 becomes a 0, and every 0 a 1. ez pz.
 
-`#3#A#0,#A#C~` ends with the disc at `3A0, [FFFFFFFFFFFFFF53], 0...`.
+`#3#A#0,#A#C~` ends with the disc at `3A0, [FFFFFFFFFFFFFF53], 0, 0, 0, 0, 0, 0`. Or, to simplify things, `3A0, [~AC]...`.
+
+**********
 
 __`&` AND:__ If you do not know what a __[bitwise AND](https://en.wikipedia.org/wiki/Bitwise_operation)__ is, you're going to have a bad time. If you do, this command does just that.
 
 Like a lot of other commands, this is an _OPERATION_. That means it takes the _previous_ disc value as the operator, the _current_ disc value as the operand,
 puts the result in the _previous_ disc value, clears the current disc value, and points back one step. Which is a lot. Here's an example:
 
-`#3#A#0,#A#C&` ends with the disc at `[A0]...`. It's basically just a [postfix](https://en.wikipedia.org/wiki/Reverse_Polish_notation) operation.
+`#3#A#0,#A#C&` ends with the disc at `3A0 & AC`, or `[A0]...`. It's basically just a [postfix](https://en.wikipedia.org/wiki/Reverse_Polish_notation) operation.
 
-That covers XOR, OR, LSHIFT, and RSHIFT as well; they are all described [here.](https://en.wikipedia.org/wiki/Bitwise_operation)
+That covers XOR, OR, LSHIFT, and RSHIFT as well; they are all described [here](https://en.wikipedia.org/wiki/Bitwise_operation) if you have no idea what those words mean.
 
 <details>
 	<summary>Knowing this: What does `#3#A,#A#C,#F&^` return?</summary>
