@@ -64,14 +64,15 @@ __`&` AND:__ If you do not know what a __[bitwise AND](https://en.wikipedia.org/
 Like a lot of other commands, this is an _OPERATION_. That means it takes the _previous_ disc value as the operator, the _current_ disc value as the operand,
 puts the result in the _previous_ disc value, clears the current disc value, and points back one step. Which is a lot. Here's an example:
 
-`#3#A#0,#A#C&` ends with the disc at `3A0 & AC`, or `[A0]...`. It's basically just a [postfix](https://en.wikipedia.org/wiki/Reverse_Polish_notation) operation.
+`#3#A#0,#A#C&` ends with the disc at `[A0]...`. It's basically just a [postfix](https://en.wikipedia.org/wiki/Reverse_Polish_notation) operation.
 
-That covers XOR, OR, LSHIFT, and RSHIFT as well; they are all described [here](https://en.wikipedia.org/wiki/Bitwise_operation) if you have no idea what those words mean.
+That covers XOR, OR, LSHIFT, and RSHIFT as well; they are all described [here.](https://en.wikipedia.org/wiki/Bitwise_operation)
 
 <details>
-	<summary>Knowing this: What does `#3#A,#A#C,#F&^` return?</summary>
-	`3A ^ (AC & F)` = `3A ^ F` = `36`. Read up on the above if you got the wrong answer but already know what those operators do.
+	<summary>Knowing this: What does <code>#3#A,#A#C,#F&^</code> return?</summary>
+	<code>3A ^ (AC & F)</code> = <code>3A ^ F</code> = <code>36</code>. Get help if you both know what those operators do and got the wrong answer.
 </details>
+
 
 The disc defaults all values to 0, so `,#3#A#2&`, `,#F#F#F&` and `,~&` all would have a disc value of 0.
 The initial comma isn't neccessary either, since operations too will look around the disc, to the 8th value -- which also defaults to 0.
