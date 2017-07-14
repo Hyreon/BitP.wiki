@@ -41,6 +41,8 @@ However, with the new process, it sets the value at the disc to `3A0`.
 
 That's more like it! But we've only covered one command.
 
+**********
+
 __`,` NEXT:__ Looks at the next value on the disc. It can only go one way (normally), and that is forward, by using this operator. So, the following:
 
 `#3#A#0,#A#C`
