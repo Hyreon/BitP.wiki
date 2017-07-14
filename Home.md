@@ -57,6 +57,7 @@ That covers XOR, OR, LSHIFT, and RSHIFT as well; they are all described [here.](
 <details>
 	<summary>Knowing this: What does <code>#3#A,#A#C,#F&^</code> terminate like?</summary>
 	<blockquote><code>3A ^ (AC & F)</code> = <code>3A ^ F</code> = <code>36</code>. Since the operation clears everything, the final disc looks like `36...`.
+	
 	Get help if you both know what those operators do and got the wrong answer.</blockquote>
 </details>
 
