@@ -1,4 +1,4 @@
-### Command Cheat Sheet
+Useful for reminders as to exactly what does what.
 
 BIN | HEX | Char | Name | Function
 ------ | --- | --- | ------------- | ----------------------------------------------------
