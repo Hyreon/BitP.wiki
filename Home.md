@@ -56,9 +56,10 @@ That covers XOR, OR, LSHIFT, and RSHIFT as well; they are all described [here.](
 
 <details>
 	<summary>Knowing this: What does <code>#3#A,#A#C,#F&^</code> return?</summary>
-	<blockquote><code>3A ^ (AC & F)</code> = <code>3A ^ F</code> = <code>36</code>. Get help if you both know what those operators do and got the wrong answer.</blockquote></details>
+	<blockquote><code>3A ^ (AC & F)</code> = <code>3A ^ F</code> = <code>36</code>. Get help if you both know what those operators do and got the wrong answer.</blockquote>
+</details>
 
-<br><br><br>The disc defaults all values to 0, so `,#3#A#2&`, `,#F#F#F&` and `,~&` all would have a disc value of 0.
+<br>The disc defaults all values to 0, so `,#3#A#2&`, `,#F#F#F&` and `,~&` all would have a disc value of 0.
 The initial comma isn't neccessary either, since operations too will look around the disc, to the 8th value -- which also defaults to 0.
 
 **********
