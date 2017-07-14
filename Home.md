@@ -39,7 +39,7 @@ Worth noting is that after the 8th value, the disc will loop back around at 1, a
 
 **********
 
-__`~` NOT__ (We'll get to `{` and `}`, don't worry!): Flip every bit in the disc value. So, binary 1 becomes a 0, and every 0 a 1. ez pz.
+__`~` NOT__: Flip every bit in the disc value. So, binary 1 becomes a 0, and every 0 a 1. ez pz.
 
 `#3#A#0,#A#C~` ends with the disc at `3A0, [FFFFFFFFFFFFFF53], 0, 0, 0, 0, 0, 0`. Or, to simplify things, `3A0, [~AC]...`.
 
@@ -58,9 +58,11 @@ That covers XOR, OR, LSHIFT, and RSHIFT as well; they are all described [here.](
 	<summary>Knowing this: What does <code>#3#A,#A#C,#F&^</code> return?</summary>
 	<blockquote><code>3A ^ (AC & F)</code> = <code>3A ^ F</code> = <code>36</code>. Get help if you both know what those operators do and got the wrong answer.</blockquote>
 </details>
-<lb>
-The disc defaults all values to 0, so `,#3#A#2&`, `,#F#F#F&` and `,~&` all would have a disc value of 0.
+
+<p>The disc defaults all values to 0, so `,#3#A#2&`, `,#F#F#F&` and `,~&` all would have a disc value of 0.
 The initial comma isn't neccessary either, since operations too will look around the disc, to the 8th value -- which also defaults to 0.
+
+**********
 
 __`[` INPUT:__ Takes a single character of input.
 The user actually inputs a string, but this function will get that input character by character, only asking for more input when the string is exhausted.
