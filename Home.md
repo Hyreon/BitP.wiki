@@ -56,9 +56,9 @@ That covers XOR, OR, LSHIFT, and RSHIFT as well; they are all described [here.](
 
 <details>
 	<summary>Knowing this: What does <code>#3#A,#A#C,#F&^</code> terminate like?</summary>
-	<blockquote><code>3A ^ (AC & F)</code> = <code>3A ^ F</code> = <code>36</code>. Since the operation clears everything, the final disc looks like `36...`.
-	
-	Get help if you both know what those operators do and got the wrong answer.</blockquote>
+	<blockquote><code>3A ^ (AC & F)</code> = <code>3A ^ F</code> = <code>36</code>. Since the operation clears everything, the final disc looks like `36...`.<p>
+	Get help if you both know what those operators do and got the wrong answer.
+	</blockquote>
 </details>
 
 <br>The disc defaults all values to 0, so `,#3#A#2&`, `,#F#F#F&` and `,~&` all would have a disc value of 0.
@@ -86,7 +86,7 @@ Both of these are set to 0 regardless of whether it jumps or not.
 It isn't actually that bad. If you format your code like the examples (`.bp` files) it shouldn't be too hard to keep track of where you're going.
 
 <details>
-	</summary>Knowing this: What does `#4#0,#1,#7@/]` print?</summary>
+	<summary>Knowing this: What does `#4#0,#1,#7@/]` print?</summary>
 	`@`. It returns `@`.
 	
 	First off, we put the value `40` in hex in the disc, then 1, then 7. Then we do the IF-GOTO function. If we look at the disc, we're at `40, 1, [7]...`.
