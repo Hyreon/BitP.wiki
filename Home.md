@@ -1,18 +1,4 @@
-# BitP v0.7.0
-
-This is an interpreter for a programming language, BitP (/bɪd-ɪp/), written in C++.
-It was designed to resemble (and be practical as) an assembly language, but compacted into 16 commands so that a human can learn it more easily.
-It ended up being more of an esolang...
-
- - The program (bitp\_7.exe) reads any file you give it. You must include the file extension.
- - A debug version has been included (bitp\_7\_debug.exe) which will print out information at every code point.
- - The .dll files are required to run both versions.
- - This has only been tested on a windows machine.
- - bitp.cpp contains the source code. If the .exe files are not quite working, compile this source for your machine.
- - At release 1.0, everything in the language is finalized. Everything after that point will not affect how .bp files are read.
-   - Very few programs will break between now and v1.0.
-
-The C++ code should be legible enough to understand what's going on, but I'll try to give one in English by explaining each command.
+## BitP Help, Command by Command
 
 ********************
 
@@ -59,7 +45,7 @@ __`~` NOT__ (We'll get to `{` and `}`, don't worry!): Flip every bit in the disc
 
 **********
 
-__`&` AND:__ If you do not know what a __[bitwise AND](https://en.wikipedia.org/wiki/Bitwise_operation)__ is, you're going to have a bad time. If you do, this command does just that.
+__`&` AND:__ If you do not know what a __[bitwise AND](https://en.wikipedia.org/wiki/Bitwise_operation#AND)__ is, you're going to have a bad time. If you do, this command does just that.
 
 Like a lot of other commands, this is an _OPERATION_. That means it takes the _previous_ disc value as the operator, the _current_ disc value as the operand,
 puts the result in the _previous_ disc value, clears the current disc value, and points back one step. Which is a lot. Here's an example:
@@ -70,10 +56,9 @@ That covers XOR, OR, LSHIFT, and RSHIFT as well; they are all described [here.](
 
 <details>
 	<summary>Knowing this: What does <code>#3#A,#A#C,#F&^</code> return?</summary>
-	<code>3A ^ (AC & F)</code> = <code>3A ^ F</code> = <code>36</code>. Get help if you both know what those operators do and got the wrong answer.
+	<blockquote><code>3A ^ (AC & F)</code> = <code>3A ^ F</code> = <code>36</code>. Get help if you both know what those operators do and got the wrong answer.</blockquote>
 </details>
-
-
+<lb>
 The disc defaults all values to 0, so `,#3#A#2&`, `,#F#F#F&` and `,~&` all would have a disc value of 0.
 The initial comma isn't neccessary either, since operations too will look around the disc, to the 8th value -- which also defaults to 0.
 
