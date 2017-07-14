@@ -88,7 +88,7 @@ Both of these are set to 0 regardless of whether it jumps or not.
 `#1,#6@` does nothing. The sixth character is right after the @. (It's 0 indexed.) __It jumps according to that _character_ in the program.__ Have fun working with that!
 It isn't actually that bad. If you format your code like the examples (`.bp` files) it shouldn't be too hard to keep track of where you're going.
 
-Also, the compiler removes comments and replaces semi-readable characters with the same hex code used by `#` VALUE. So you can comment as much as you want without messing up the program.
+Also, the compiler removes comments. So you can comment as much as you want without messing up this function.
 
 <details>
 	<summary>Knowing this: What does `#4#0,#1,#7@/]` print?</summary>
@@ -106,11 +106,16 @@ __`=` IF-THREAD:__ Very similar to IF-GOTO, but this one doesn't just go to the 
 Now, C++ thread support isn't quite working on my compiler, so if you are using it, this has no performance benefit in the provided `.exe`. However, if it can be multithreaded, do so!
 It'll speed things up for at least *some* compilers and *some* systems, and with a mere 16 commands working overtime, you'll need all the speed you can get.
 
+**********
+
 Now, before we cover the last 3 commands, I have to tell you something.
 
 This language is self-modifying. Any code you have written can be changed by the code itself.
 These last three commands let you do that. But they're also great for mundane things, like storing variables.
 Just keep that in mind when you use them that they are actually writing *in the code.* If things go haywire fast, that's probably why.
+Also, the compiler (as mentioned before) removes comments. It also replaces the somewhat readable character commands with their raw hex value.
+
+**********
 
 __`:` READ:__ Read a portion of the program's code.
 
@@ -123,14 +128,17 @@ As an example:
 
 `:` terminates with the very first bit of the program (`1`), because it uses the default value `0` as both the first and second operators.
 
+**********
+
 __`{` REMEMBER:__ This takes inputs very similar to read, but does not modify the disc at all. Instead, it _records_ the two values for use in:
 
 __`}` COMMIT:__ Overwrite the bits selected by REMEMBER with the ones currently on the disc value.
 
-`#1#8,#3{,#1}` Modifies the program so that the bits between `0x18` and `0x1A` are set to `0x1`. (Remember, REMEMBER doesn't remove any values, so that comma is necessary this time.)
-The program reads `#1#8,#1{,#1}` when finished.
-If it were to be run again (which there is no way to do currently, as the program resets on termination) it change again to `#1#8,#5{,#1}`.
-Which would change again to `#1#8,#0&,#1}`. Which changes to `<1#8,#0&,#1}`. Which changes to... itself.
+`#1#8,#3{,#1}` Modifies the program so that the bits between `0x18` and `0x1A` are set to `0x1`. (Remember, REMEMBER doesn't remove any values, so that comma is necessary this time.) The program reads `#1#8,#1{,#1}` when finished.
+
+If it were to be run again (which there is no way to do currently, as the program resets on termination) it change again to `#1#8,#5{,#1}`. Which would change again to `#1#8,#0&,#1}`. Which changes to `<,#8,#0&,#1}`. Which changes to... itself.
+
+**********
 
 Well, that's pretty much everything. If you have questions, ask! A cheat sheet is below. Hope this helped.
 
