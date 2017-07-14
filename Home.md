@@ -73,11 +73,14 @@ Every string is appended with a `/0 NUL` character, so the program can tell when
 __`]` OUTPUT:__ Spits out the current disc value as output.
 Note: Even though input and output have matching brackets, they do not _have_ to match.
 
+**********
+
 __`%` PORT:__ As of now, it's a NOP. Just don't use it. It'll get replaced or added sometime.
 
+**********
+
 __`@` IF-GOTO:__ Jump to a different part in the program if a condition is met.
-Note that this is still technically an operation; the previous value is whether or not to jump, and the current value is _where_ to jump.
-(Any value other than 0 makes the program jump.)
+Note that this is still technically an operation; the previous value is whether or not to jump (Any value other than 0 makes the program jump), and the current value is _where_ to jump.
 Both of these are set to 0 regardless of whether it jumps or not.
 
 `#1,#0@` is an endless loop. `#1` isn't 0 so it will jump, and #0 refers to the very first character in the program. (It's 0 indexed.)
