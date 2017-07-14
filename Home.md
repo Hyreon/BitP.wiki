@@ -92,14 +92,9 @@ Also, the compiler removes comments. So you can comment as much as you want with
 
 <details>
 	<summary>Knowing this: What does `#4#0,#1,#7@/]` print?</summary>
-	`@`. It returns `@`.
-	
-	First off, we put the value `40` in hex in the disc, then 1, then 7. Then we do the IF-GOTO function. If we look at the disc, we're at `40, 1, [7]...`.
-	IF-GOTO sees the 1 there (which isn't 0) and so jumps to 7th character (0 indexed!). That's the comma. Now we're at `40, [0], 0...`, and after the comma at `40, 0, [0]...`.
-	Then we put `7` there and perform IF-GOTO again. This time, however, the previous value is __zero__, and no jump is performed! Everything is still cleared, so we're back at `40, [0], 0...` but _in front of_ the IF-GOTO.
-	`0 | 40` gets you 40, and then you print that character out. It's `@`.
-	
-	Now I hope you never see code like that again, but the longer the code, the longer those GOTO indexes get. Hopefully that didn't give you more of a headache than counting out 20 characters at a time would have.
+	<blockquote>`@`. It returns `@`.<p>
+	First off, we put the value `40` in hex in the disc, then 1, then 7. Then we do the IF-GOTO function. If we look at the disc, we're at `40, 1, [7]...`. IF-GOTO sees the 1 there (which isn't 0) and so jumps to 7th character (0 indexed!). That's the comma. Now we're at `40, [0], 0...`, and after the comma at `40, 0, [0]...`. Then we put `7` there and perform IF-GOTO again. This time, however, the previous value is __zero__, and no jump is performed! Everything is still cleared, so we're back at `40, [0], 0...` but _in front of_ the IF-GOTO. `0 | 40` gets you 40, and then you print that character out. It's `@`.<p>
+	Now I hope you never see code like that again, but the longer the code, the longer those GOTO indexes get. Hopefully that didn't give you more of a headache than counting out 20 characters at a time would have.</blockquote>
 </details>
 
 __`=` IF-THREAD:__ Very similar to IF-GOTO, but this one doesn't just go to the specified location; it _creates a new thread_ at that location.
