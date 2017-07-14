@@ -52,7 +52,7 @@ puts the result in the _previous_ disc value, clears the current disc value, and
 
 `#3#A#0,#A#C&` ends with the disc at `[A0]...`. It's basically just a [postfix](https://en.wikipedia.org/wiki/Reverse_Polish_notation) operation.
 
-That covers XOR, OR, LSHIFT, and RSHIFT as well; they are all described [here.](https://en.wikipedia.org/wiki/Bitwise_operation)
+That covers `^` XOR, `/` OR, `<` LSHIFT, and `>` RSHIFT as well; they are all described [here.](https://en.wikipedia.org/wiki/Bitwise_operation)
 
 <details>
 	<summary>Knowing this: What does <code>#3#A,#A#C,#F&^</code> terminate like?</summary>
@@ -71,7 +71,7 @@ The user actually inputs a string, but this function will get that input charact
 Every string is appended with a `/0 NUL` character, so the program can tell when user input has ended.
 
 __`]` OUTPUT:__ Spits out the current disc value as output.
-Note: Even though input and output have matching brackets, they do not _have_ to match.
+Note: Even though input and output have matching brackets, they do *not* have to match.
 
 **********
 
@@ -88,6 +88,8 @@ Both of these are set to 0 regardless of whether it jumps or not.
 `#1,#6@` does nothing. The sixth character is right after the @. (It's 0 indexed.) __It jumps according to that _character_ in the program.__ Have fun working with that!
 It isn't actually that bad. If you format your code like the examples (`.bp` files) it shouldn't be too hard to keep track of where you're going.
 
+Also, the compiler removes comments and replaces semi-readable characters with the same hex code used by `#` VALUE. So you can comment as much as you want without messing up the program.
+
 <details>
 	<summary>Knowing this: What does `#4#0,#1,#7@/]` print?</summary>
 	`@`. It returns `@`.
@@ -102,14 +104,13 @@ It isn't actually that bad. If you format your code like the examples (`.bp` fil
 
 __`=` IF-THREAD:__ Very similar to IF-GOTO, but this one doesn't just go to the specified location; it _creates a new thread_ at that location.
 Now, C++ thread support isn't quite working on my compiler, so if you are using it, this has no performance benefit in the provided `.exe`. However, if it can be multithreaded, do so!
-It'll speed things up for at least _some_ people, and with a mere 16 commands working overtime, you'll need all the speed you can get.
+It'll speed things up for at least *some* compilers and *some* systems, and with a mere 16 commands working overtime, you'll need all the speed you can get.
 
 Now, before we cover the last 3 commands, I have to tell you something.
 
 This language is self-modifying. Any code you have written can be changed by the code itself.
 These last three commands let you do that. But they're also great for mundane things, like storing variables.
-Just keep that in mind when you use them that they are actually writing _in the code._ If things go haywire fast, that's why.
-Also, the compiler removes comments and replaces semi-readable characters with the same hex code used by `#` VALUE.
+Just keep that in mind when you use them that they are actually writing *in the code.* If things go haywire fast, that's probably why.
 
 __`:` READ:__ Read a portion of the program's code.
 
