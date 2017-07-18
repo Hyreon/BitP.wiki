@@ -118,7 +118,7 @@ The operator is the index (0-indexed!) in the code, and the operand is the numbe
 Note that READ's index is not the same as IF-GOTO's and IF-THREAD's, because it looks at _bits_, not _hex digits_.
 
 As an example:
-`#4,#3:` terminates with a disc of `[4]...`, because it reads the first `4` with 3 more bits than 1.
+`#4,#3:` terminates with a disc of `[4]...`, because it reads the bit 4 after the first, and then another 3 bits after that one. That gets you the second hex value in the code, or `4`.
 
 `:` terminates with the very first bit of the program (`1`), because it uses the default value `0` as both the first and second operators.
 
@@ -147,6 +147,6 @@ A few special characters you still can use without comments:
 
 **********
 
-Well, that's pretty much everything. If you have questions, ask! A cheat sheet is below. Hope this helped.
+Well, that's pretty much everything. If you have questions, ask! Hope this helped.
 
 ********************
