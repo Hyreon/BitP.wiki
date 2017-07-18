@@ -2,7 +2,7 @@ This guide explains each of the 16 commands, explaining the language's architect
 
 **********
 
-__`#` VALUE:__ All commands in this language have a hexadecimal value, from 0-F.
+**`#` VALUE:** All commands in this language have a hexadecimal value, from 0-F.
 This language would completely break down if there were more or less commands than 16. There was an attempt to cheat back in v0.6.0, but that has been reverted. (Because it wasn't as fun!)
 
 So, what VALUE does is say, "Ignore that next command. We want it's value, not its function."
@@ -10,7 +10,7 @@ So, what VALUE does is say, "Ignore that next command. We want it's value, not i
 The value goes on something called a "disc". This contains up to 8 64-bit values. At any given time, exactly one of these values is being pointed at.
 
 So, if the entire program just looks like `#:`, it will terminate with a disc like `[C], 0, 0, 0, 0, 0, 0, 0`.
-The value of `:` in hex (everything here is in hex) is `C`, so the first disc value (the one being pointed to by default) is set to C.
+The value of `:` in hex (everything here is in hex) is `C`, so the first disc value (the one being pointed to by default) is set to `C`.
 (The one being pointed to, or the 'disc value', is in brackets.)
 The rest are the other 7 disc values, which are by default at `0`.
 
