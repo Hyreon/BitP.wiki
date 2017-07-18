@@ -66,6 +66,8 @@ That covers `^` XOR, `/` OR, `<` LSHIFT, and `>` RSHIFT as well; they are all de
 <br>The disc defaults all values to 0, so `,#3#A#2&`, `,#F#F#F&` and `,~&` all would have a disc value of 0.
 The initial comma isn't necessary either, since operations too will look around the disc, to the 8th value -- which also defaults to 0.
 
+That's why it's called a disc. It loops around, and there isn't necessarily a start or end point.
+
 **********
 
 **`[` INPUT:** Takes a single character of input.
