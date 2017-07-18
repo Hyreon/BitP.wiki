@@ -1,3 +1,5 @@
+This guide explains each of the 16 commands, explaining the language's architecture as necessary.
+
 __`#` VALUE:__ All commands in this language have a hexadecimal value, from 0-F.
 This language would completely break down if there were more or less commands than 16. There was an attempt to cheat back in v0.6.0, but that has been reverted. (Because it wasn't as fun!)
 
