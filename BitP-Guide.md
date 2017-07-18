@@ -10,8 +10,7 @@ So, what VALUE does is say, "Ignore that next command. We want it's value, not i
 The value goes on something called a "disc". This contains up to 8 64-bit values. At any given time, exactly one of these values is being pointed at.
 
 So, if the entire program just looks like `#:`, it will terminate with a disc like `[C], 0, 0, 0, 0, 0, 0, 0`.
-The value of `:` in hex (everything here is in hex) is `C`, so the first disc value (the one being pointed to by default) is set to `C`.
-(The one being pointed to, or the 'disc value', is in brackets.)
+The value of `:` in hex (everything here is in hex) is `C`, so the first disc value (the one being pointed to by default, the 'disc value', indicated in brackets) is set to `C`.
 The rest are the other 7 disc values, which are by default at `0`.
 
 You do not have to memorize the values of each command; the compiler recognizes `C` and `:` as the same thing. So that above program is identical to `#C`.
