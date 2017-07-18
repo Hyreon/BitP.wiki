@@ -13,17 +13,18 @@ The value of `:` in hex (everything here is in hex) is `C`, so the first disc va
 The rest are the other 7 disc values, which are by default at `0`.
 
 You do not have to memorize the values of each command; the compiler recognizes `C` and `:` as the same thing. So that above program is identical to `#C`.
-Just remember: that means that `C` is still technically a function, so if it's not put in front of a `#` it will be treated as one!
+A few things to note here:
+ - For values A-F, they *must* be capitalized.
+ - `C` is still technically a function, so if it's not put in front of a `#` it will be treated as one!
 
 If there is already a value on the disc, then VALUE doesn't get rid of it entirely. It instead shifts it left 4 times, and then puts the specified value there.
-This seems wierd at first, but consider the following code:
+This seems weird at first, but consider the following code:
 
 `#3#A#0`
 
-If it were to replace the value entirely, you would have `0` as the disc value. That would mean only the first 4 bits can be changed. That'd waste 60 bits!
-However, with the new process, it sets the value at the disc to `3A0`.
+If it were to replace the value entirely, you would have `0` as the disc value. However, with the new process, it sets the value at the disc to `3A0`.
 
-That's more like it! But we've only covered one command.
+Okay, cool. But we've only covered one command.
 
 **********
 
@@ -33,11 +34,11 @@ __`,` NEXT:__ Looks at the next value on the disc. It can only go one way (norma
 
 Puts the entire disc at something like `3A0, [AC], 0, 0, 0, 0, 0, 0`.
 
-Worth noting is that after the 8th value, the disc will loop back around at 1, and _not_ throw an error.
+Worth noting is that after the 8th value, the disc will loop back around at 1, and *not* throw an error.
 
 **********
 
-__`~` NOT__: Flip every bit in the disc value. So, binary 1 becomes a 0, and every 0 a 1. ez pz.
+**`~` NOT**: Flip every bit in the disc value. So, binary 1 becomes a 0, and every 0 a 1. ez pz. It is the same thing as multiplying the disc value by -1 and then subtracting 1, if is language could do multiplication and subtraction.
 
 `#3#A#0,#A#C~` ends with the disc at `3A0, [FFFFFFFFFFFFFF53], 0, 0, 0, 0, 0, 0`. Or, to simplify things, `3A0, [~AC]...`.
 
@@ -53,23 +54,25 @@ puts the result in the _previous_ disc value, clears the current disc value, and
 That covers `^` XOR, `/` OR, `<` LSHIFT, and `>` RSHIFT as well; they are all described [here.](https://en.wikipedia.org/wiki/Bitwise_operation)
 
 <details>
-	<summary>Knowing this: What does <code>#3#A,#A#C,#F&^</code> terminate like?</summary>
+	<summary>Knowing this: What is the disc at when <code>#3#A,#A#C,#F&^</code> terminates?</summary>
 	<blockquote><code>3A ^ (AC & F)</code> = <code>3A ^ F</code> = <code>36</code>. Since the operation clears everything, the final disc looks like `36...`.<p>
 	Get help if you both know what those operators do and got the wrong answer.
 	</blockquote>
 </details>
 
 <br>The disc defaults all values to 0, so `,#3#A#2&`, `,#F#F#F&` and `,~&` all would have a disc value of 0.
-The initial comma isn't neccessary either, since operations too will look around the disc, to the 8th value -- which also defaults to 0.
+The initial comma isn't necessary either, since operations too will look around the disc, to the 8th value -- which also defaults to 0.
 
 **********
 
-__`[` INPUT:__ Takes a single character of input.
+**`[` INPUT:** Takes a single character of input.
 The user actually inputs a string, but this function will get that input character by character, only asking for more input when the string is exhausted.
-Every string is appended with a `/0 NUL` character, so the program can tell when user input has ended.
+Every string is appended with a `/0` NUL character, so the program can tell when user input has ended. Multiple lines of input will put the `/n` character in between each one.
 
-__`]` OUTPUT:__ Spits out the current disc value as output.
+**`]` OUTPUT:** Spits out the current disc value as output.
 Note: Even though input and output have matching brackets, they do *not* have to match.
+
+The encoding used is implementation defined. The default implementation uses ASCII (because that's what C++ works best with), but no UTF encoding will break programs that display normal ASCII characters.
 
 **********
 
@@ -101,19 +104,17 @@ It'll speed things up for at least *some* compilers and *some* systems, and with
 
 **********
 
-Now, before we cover the last 3 commands, I have to tell you something.
-
 This language is self-modifying. Any code you have written can be changed by the code itself.
-These last three commands let you do that. But they're also great for mundane things, like storing variables.
+These last three commands let you do that. But they're also great for mundane things, like storing variables, in reserved parts of the program.
 Just keep that in mind when you use them that they are actually writing *in the code.* If things go haywire fast, that's probably why.
 Also, the compiler (as mentioned before) removes comments. It also replaces the somewhat readable character commands with their raw hex value.
 
 **********
 
-__`:` READ:__ Read a portion of the program's code.
+**`:` READ:** Read a portion of the program's code.
 
 This is an operation. Actually, everything from hex `5` to `C` is an operation.
-The operator is the index (0-indexed!) in the code, and the operand is the number of bits to be red from that index _minus one_; if the operand is 0, 1 bit is red.
+The operator is the index (0-indexed!) in the code, and the operand is the number of bits to be red from that index *minus one*; if the operand is 0, 1 bit is red.
 Note that READ's index is not the same as IF-GOTO's and IF-THREAD's, because it looks at _bits_, not _hex digits_.
 
 As an example:
@@ -130,6 +131,19 @@ __`}` COMMIT:__ Overwrite the bits selected by REMEMBER with the ones currently 
 `#1#8,#3{,#1}` Modifies the program so that the bits between `0x18` and `0x1A` are set to `0x1`. (Remember, REMEMBER doesn't remove any values, so that comma is necessary this time.) The program reads `#1#8,#1{,#1}` when finished.
 
 If it were to be run again (which there is no way to do currently, as the program resets on termination) it change again to `#1#8,#5{,#1}`. Which would change again to `#1#8,#0&,#1}`. Which changes to `<,#8,#0&,#1}`. Which changes to... itself.
+
+**********
+
+There are also 3 meta-commands. These are read by the compiler to do certain functions.
+
+**`_` ARBITRARY:** Is replaced at compile-time with any of the 16 above functions. What it replaces with is compiler-defined; it could replace it with a pseudo-random sequence, `0` every time, or the entire bee movie script in hex. Random is recommended.
+
+**`*` TODO:** Prevents compilation. That's literally it.
+
+**`'` COMMENT:** Every character after this one is ignored, until another one is seen. Note that anything other than the default commands, values 0-F and these meta commands are already treated as comments and do not affect the end program whatsoever.
+
+A few special characters you still can use without comments:
+.?! () -+ \| $; "`
 
 **********
 
