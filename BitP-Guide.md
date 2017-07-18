@@ -37,6 +37,7 @@ __`,` NEXT:__ Looks at the next value on the disc. It can only go one way (norma
 Puts the entire disc at something like `3A0, [AC], 0, 0, 0, 0, 0, 0`.
 
 Worth noting is that after the 8th value, the disc will loop back around at 1, and *not* throw an error.
+In fact, nothing in this language, after compilation, will throw an error.
 
 **********
 
