@@ -64,7 +64,7 @@ That covers `^` XOR, `/` OR, `<` LSHIFT, and `>` RSHIFT as well; they are all de
 </details>
 
 <br>The disc defaults all values to 0, so `,#3#A#2&`, `,#F#F#F&` and `,~&` all would have a disc value of 0.
-The initial comma isn't necessary either, since operations too will look around the disc, to the 8th value -- which also defaults to 0.
+The initial comma isn't necessary either, since operations too will look around the disc, to the 8th value – which also defaults to 0.
 
 That's why it's called a disc. It loops around, and there isn't necessarily a start or end point.
 
@@ -99,7 +99,7 @@ Also, the compiler removes comments. So you can comment as much as you want with
 <details>
 	<summary>Knowing this: What does <code>#4#0,#1,#7@/]</code> print?</summary>
 	<blockquote><code>@</code>. It returns <code>@</code>.<p>
-	First off, we put the value <code>40</code> in hex in the disc, then 1, then 7. Then we do the IF-GOTO function. If we look at the disc, we're at <code>40, 1, [7]...</code>. IF-GOTO sees the 1 there (which isn't 0) and so jumps to 7th character (0 indexed!). That's the comma. Now we're at <code>40, [0], 0...</code>, and after the comma at <code>40, 0, [0]...</code>. Then we put <code>7</code> there and perform IF-GOTO again. This time, however, the previous value is <b>zero</b>, and no jump is performed! Everything is still cleared, so we're back at <code>40, [0], 0...</code> but *in front of* the IF-GOTO. <code>0 | 40</code> gets you 40, and then you print that character out. It's <code>@</code> in ASCII and Unicode.<p>
+	First off, we put the value <code>40</code> in hex in the disc, then 1, then 7. Then we do the IF-GOTO function. If we look at the disc, we're at <code>40, 1, [7]...</code>. IF-GOTO sees the 1 there (which isn't 0) and so jumps to 7th character (0 indexed!). That's the comma. Now we're at <code>40, [0], 0...</code>, and after the comma at <code>40, 0, [0]...</code>. Then we put <code>7</code> there and perform IF-GOTO again. This time, however, the previous value is <b>zero</b>, and no jump is performed! Everything is still cleared, so we're back at <code>40, [0], 0...</code> but <i>in front of</i> the IF-GOTO. <code>0 | 40</code> gets you 40, and then you print that character out. It's <code>@</code> in ASCII and UTF.<p>
 	Now I hope you never see code like that again, but the longer the code, the longer those GOTO indexes get. Hopefully that didn't give you more of a headache than counting out 20 characters at a time would have.</blockquote>
 </details>
 
