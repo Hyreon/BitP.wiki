@@ -25,7 +25,7 @@ This seems weird at first, but consider the following code:
 
 `#3#A#0`
 
-If it were to replace the value entirely, you would have `0` as the disc value. However, with the new process, it sets the value at the disc to `3A0`.
+If it were to replace the value entirely, you would have `0` as the disc value. However, with the new process, it sets the disc value to `3A0`.
 
 Okay, cool. But we've only covered one command.
 
