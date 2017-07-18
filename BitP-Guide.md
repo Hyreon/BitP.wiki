@@ -17,7 +17,7 @@ The rest are the other 7 disc values, which are by default at `0`.
 You do not have to memorize the values of each command; the compiler recognizes `C` and `:` as the same thing. So that above program is identical to `#C`.
 A few things to note here:
  - For values A-F, they *must* be capitalized.
- - `C` is still technically a function, so if it's not put in front of a `#` it will be treated as one!
+ - `C` is still technically the same function as `:`, so if it's not put in front of a `#` it will be treated as one!
 
 If there is already a value on the disc, then VALUE doesn't get rid of it entirely. It instead shifts it left 4 times, and then puts the specified value there.
 This seems weird at first, but consider the following code:
