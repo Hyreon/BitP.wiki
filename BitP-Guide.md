@@ -103,7 +103,7 @@ Also, the compiler removes comments. So you can comment as much as you want with
 	Now I hope you never see code like that again, but the longer the code, the longer those GOTO indexes get. Hopefully that didn't give you more of a headache than counting out 20 characters at a time would have.</blockquote>
 </details>
 
-<lb>**`=` IF-THREAD:** Very similar to IF-GOTO, but this one doesn't just go to the specified location; it *creates a new thread* at that location. That means it can run different parts of the program *at the same time*, continuing as before and doing stuff at the new thread as well.
+<br>**`=` IF-THREAD:** Very similar to IF-GOTO, but this one doesn't just go to the specified location; it *creates a new thread* at that location. That means it can run different parts of the program *at the same time*, continuing as before and doing stuff at the new thread as well.
 
 Unlike IF-GOTO, this records whether it was successful or not on the calling thread. If a new thread was created (or should have been created), the index of the new thread is put on the disc value (instead of 0). If no thread should have been created, the disc value is 0.
 
