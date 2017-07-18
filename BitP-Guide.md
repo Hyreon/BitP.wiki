@@ -58,7 +58,7 @@ That covers `^` XOR, `/` OR, `<` LSHIFT, and `>` RSHIFT as well; they are all de
 
 <details>
 	<summary>Knowing this: What is the disc at when <code>#3#A,#A#C,#F&^</code> terminates?</summary>
-	<blockquote><code>3A ^ (AC & F)</code> = <code>3A ^ F</code> = <code>36</code>. Since the operation clears everything, the final disc looks like `36...`.<p>
+	<blockquote><code>3A ^ (AC & F)</code> = <code>3A ^ F</code> = <code>36</code>. Since the operation clears everything, the final disc looks like <code>[36]...</code>.<p>
 	Get help if you both know what those operators do and got the wrong answer.
 	</blockquote>
 </details>
