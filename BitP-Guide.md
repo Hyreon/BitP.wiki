@@ -159,6 +159,13 @@ A few special characters you still can use without comments:
 
 **********
 
+Final notes:
+
+ - Programs are **not** edited in between runs in v0.7.0.
+ - The disc is **not** saved between runs in v0.7.0.
+
+**********
+
 Well, that's pretty much everything. If you have questions, ask! Hope this helped.
 
 ********************
