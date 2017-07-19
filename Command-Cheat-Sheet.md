@@ -32,6 +32,6 @@ Values above `3F`, which handles 64 bits, will always return 0.
 
 <sup>5</sup>Does nothing in this version.
 
-<sup>6</sup>Though it requests an entire string from the user, and appends `NUL` to that character.
+<sup>6</sup>Though it requests an entire string from the user, and appends `NUL` to that string.
 
 <sup>7</sup>Compiler defined.
