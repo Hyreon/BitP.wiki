@@ -80,6 +80,8 @@ Every string is appended with a `/0` NUL character, so the program can tell when
 **`]` OUTPUT:** Spits out the current disc value as output.
 Note: Even though input and output have matching brackets, they do *not* have to match.
 
+So, a program that simply reads `[]` would take an entire string of input, and print the first character of it. A program reading `[][][][][][][][]` would take a string of input and print out 8 characters of it; if the input was less than 8 characters *including the NUL at the end*, it would ask for another string of input and print that out.
+
 The encoding used is implementation defined. The default implementation uses ASCII (because that's what C++ works best with), but no UTF encoding will break programs that display normal ASCII characters.
 
 **********
