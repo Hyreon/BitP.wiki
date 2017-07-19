@@ -13,7 +13,7 @@ BIN | HEX | Char | Name | Function
 `1000` | `8` | `<` | LSHIFT | Operation. Performs a __left bit shift__, treating the previous disc value as the operand and the second disc value as the number of repetitions. (The value is unsigned.)
 `1001` | `9` | `>` | RSHIFT | Operation. Performs a __right bit shift__, treating the previous disc value as the operand and the second disc value as the number of repetitions. (The value is unsigned.)
 `1010` | `A` | `@` | IF-GOTO | Jumps the pointer in the script to the location at the disc value if the LAST disc value exists<sup>4</sup>. This acts as an operation, returning 0.
-`1011` | `B` | `=` | IF-THREAD | Creates a new thread at the location at the disc value if the LAST disc value exists.<sup>4</sup>. The new thread has an empty disc. This acts as an operation (for the main thread), returning the last disc value, so the program can tell whether a new thread was created.
+`1011` | `B` | `=` | IF-THREAD | Creates a new thread at the location at the disc value if the LAST disc value exists.<sup>4</sup>. The new thread has an empty disc. This acts as an operation (for the main thread), returning the index of the new thread.
 `1100` | `C` | `:` | READ | Operation. Acts similarly to REMEMBER, but instead of recording the index and length for COMMIT, it reads the value at that location for that length.
 `1101` | `D` | `%` | PORT | Changes the hardware device with which to perform I/O functions with.<sup>5</sup>
 `1110` | `E` | `[` | INPUT | Take a single character of input.<sup>6</sup>
