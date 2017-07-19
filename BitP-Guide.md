@@ -57,10 +57,12 @@ puts the result in the _previous_ disc value, clears the current disc value, and
 
 That covers `^` XOR, `/` OR, `<` LSHIFT, and `>` RSHIFT as well; they are all described [here.](https://en.wikipedia.org/wiki/Bitwise_operation)
 
+Seriously, you *will* need to know what these things do in order to use the language.
+
 <details>
 	<summary>Knowing this: What is the disc at when <code>#3#A,#A#C,#F&^</code> terminates?</summary>
 	<blockquote><code>3A ^ (AC & F)</code> = <code>3A ^ F</code> = <code>36</code>. Since the operation clears everything, the final disc looks like <code>[36]...</code>.<p>
-	Get help if you both know what those operators do and got the wrong answer.
+	Get help if you got the wrong answer.
 	</blockquote>
 </details>
 
