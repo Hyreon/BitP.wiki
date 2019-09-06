@@ -19,7 +19,8 @@ BIN | HEX | Char | Name | Function
 `1110` | `E` | `[` | INPUT | Take a single character of input.<sup>6</sup>
 `1111` | `F` | `]` | OUTPUT | Display the current disc value as a character in any format.
 `????` | `?` | `_` | UNDEFINED | Replaced with 4 arbitrary<sup>7</sup> bits at compile time.
-`----` | `-` | `*` | TODO | Stops compilation, or allows the user to continue by replacing them with UNDEFINED.
+`----` | `-` | `'` | COMMENT | Ignores all characters between this and the next COMMENT.
+`----` | `-` | `*` | TODO | Stops compilation. Some interpreters allows the user to continue by replacing them with UNDEFINED.
 
 <sup>1</sup>It performs a left-shift on the current disc value by 4, and then performs an OR operation with the new and old values.
 
