@@ -114,9 +114,11 @@ Also, the compiler removes comments. So you can comment as much as you want with
 
 <br>**`=` IF-THREAD:** Very similar to IF-GOTO, but this one doesn't just go to the specified location; it *creates a new thread* at that location. That means it can run different parts of the program *at the same time*, continuing as before and doing stuff at the new thread as well.
 
-Unlike IF-GOTO, this records whether it was successful or not on the calling thread. If a new thread was created (or should have been created), the index of the new thread is put on the disc value (instead of 0). If no thread should have been created, the disc value is 0.
+Unlike IF-GOTO, this records whether it was successful or not on the calling thread. If a new thread was created (or should have been created), the index of the new thread is put on the disc value (instead of 0). If no thread should have been created, the disc value is 0. The new disc is not defaulted to any preset values; it uses whatever is already on the disc for that thread.
 
 This implementation puts the disc at `1` every time, because there is no real multithreading here. (C++ thread support isn't quite working on my end.) However, if it can be multithreaded, do so! It'll speed things up for at least *some* compilers and *some* systems, and with a mere 16 commands working overtime, you'll need all the speed you can get.
+
+If there aren't enough threads available to the device, no thread is created. The value on the disc is set to 0.
 
 Threads created by IF-THREAD use a different disc value than the main program.
 
@@ -158,10 +160,14 @@ There are also 3 meta-commands. These are read by the compiler to do certain fun
 
 **`*` TODO:** Prevents compilation. That's literally it.
 
-**`'` COMMENT:** Every character after this one is ignored, until another one is seen. Note that anything other than the default commands, values 0-F and these meta commands are already treated as comments and do not affect the end program whatsoever.
+**`'` COMMENT (` in v0.8.0):** Every character after this one is ignored, until another one is seen. Note that anything other than the default commands, values 0-F and these meta commands are already treated as comments and do not affect the end program whatsoever.
+
+**`$XXXX` ADDRESS BLOCK:** New in 0.8.0. Will pad the program with arbitrary values until the given value is reached. Useful for consistent labels and for ensuring the program is of a certain size. Encountering a non-hexadecimal literal, whether whitespace or a command, will end this address block.
+
+**`;` LINE END:** New in 0.8.0. Prevents compilation if any command characters are found after this and before a new line.
 
 A few special characters you still can use without comments:
-.?! () -+ \| $; "`
+.?! () -+ \| ; "`
 
 **********
 
@@ -169,6 +175,7 @@ Final notes:
 
  - Programs are **not** edited in between runs in v0.7.0.
  - The disc is **not** saved between runs in v0.7.0.
+ - The $ and ; characters do **nothing** in v0.7.0.
 
 **********
 
