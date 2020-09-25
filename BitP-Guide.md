@@ -44,7 +44,7 @@ In fact, nothing in this language, after compilation, will throw an error.
 
 **`~` NOT**: Flip every bit in the disc value. So, binary 1 becomes a 0, and every 0 a 1. ez pz. It is the same thing as multiplying the disc value by -1 and then subtracting 1, if is language could do multiplication and subtraction.
 
-`#3#A#0,#A#C~` ends with the disc at `3A0, [FFFFFFFFFFFFFF53], 0, 0, 0, 0, 0, 0`. Or, to simplify things, `3A0, [~AC]...`.
+`#3#A#0,#A#C~` ends with the disc at `3A0, [FFFFFFFFFFFFFF53], 0, 0, 0, 0, 0, 0`. Or, to simplify things, `3A0, [~AC]...`. This is not quite identical to a negative value; negative 0 is still 0, but `~0` is `[...FFFF]...`. Most operating systems define this as -1, because a series of ones has essentially the same properties as -1.
 
 **********
 
@@ -65,7 +65,7 @@ Seriously, you *will* need to know what these things do in order to use the lang
 
 <details>
 	<summary>Knowing this: What is the disc at when <code>#3#A,#A#C,#F&^</code> terminates?</summary>
-	<blockquote><code>3A ^ (AC & F)</code> = <code>3A ^ F</code> = <code>36</code>. Since the operation clears everything, the final disc looks like <code>[36]...</code>.<p>
+	<blockquote><code>3A ^ (AC & 0F)</code> = <code>3A ^ C</code> = <code>36</code>. Since the operation clears everything, the final disc looks like <code>[36]...</code>.<p>
 	Get help if you got the wrong answer.
 	</blockquote>
 </details>
