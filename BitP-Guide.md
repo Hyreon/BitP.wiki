@@ -53,9 +53,13 @@ __`&` AND:__ If you do not know what a __[bitwise AND](https://en.wikipedia.org/
 Like a lot of other commands, this is an _OPERATION_. That means it takes the _previous_ disc value as the operator, the _current_ disc value as the operand,
 puts the result in the _previous_ disc value, clears the current disc value, and points back one step. Which is a lot. Here's an example:
 
-`#3#A#0,#A#C&` ends with the disc at `[A0]...`. It's basically just a [postfix](https://en.wikipedia.org/wiki/Reverse_Polish_notation) operation.
+`#3#A#0,#A#C&`
+* Before command 0 is read, we're assuming a blank disc: `[0]...`.
+* Before command 6 is read, we have `[3A0]...` After command 6, the comma, is read, we have `3A0, [0]...`.
+* Before command 11 (0xA in hex) is read, we have `3A0, [AC]...`.
+The end result is a fairly readable [postfix](https://en.wikipedia.org/wiki/Reverse_Polish_notation) operation, ending with the disc at `[A0]...` - exactly 3A0 & AC.
 
-That covers `^` XOR, `/` OR, `<` LSHIFT, and `>` RSHIFT as well; they are all described [here.](https://en.wikipedia.org/wiki/Bitwise_operation)
+That covers `^` XOR, `/` OR, `<` LSHIFT, and `>` RSHIFT as well; they are all described [here](https://en.wikipedia.org/wiki/Bitwise_operation) and behave identically to the `&` AND operation.
 
 Seriously, you *will* need to know what these things do in order to use the language.
 
@@ -128,7 +132,7 @@ Also, the compiler (as mentioned before) removes comments. It also replaces the 
 **`:` READ:** Read a portion of the program's code.
 
 This is an operation. Actually, everything from hex `5` to `C` is an operation.
-The operator is the index (0-indexed!) in the code, and the operand is the number of bits to be red from that index *minus one*; if the operand is 0, 1 bit is red.
+The operator is the index (0-indexed!) in the code, and the operand is the number of bits to be read from that index *minus one*; if the operand is 0, 1 bit is red.
 Note that READ's index is not the same as IF-GOTO's and IF-THREAD's, because it looks at _bits_, not _hex digits_.
 
 As an example:
